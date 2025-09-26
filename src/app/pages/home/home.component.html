@@ -1,0 +1,19 @@
+<app-header></app-header>
+
+
+@if(logueado){
+    <p>Bienvenido {{user.userName}}</p>
+
+    <button (click)="cerrarSesion()">Cerrar Sesion</button>
+}@else {
+    <p>Inicia Sesion</p>
+    <form [formGroup]="loginForm" (submit)="iniciarSesion()">
+        <label for="user">Usuario: </label>
+        <input type="text" id="user" formControlName="userF" required/>
+
+        <label for="contr">Contraseña: </label>
+        <input type="password" id="contr" formControlName="contrF" required/>
+
+        <button>Iniciar Sesion</button>
+    </form>
+}
