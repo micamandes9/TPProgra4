@@ -1,6 +1,4 @@
-<div>
-    <h4>{{cancion.nombre}}</h4>
-    <p>{{cancion.autor}}</p>
-    <p>{{cancion.duracion}}</p>
-    <p>{{cancion.album}}</p>
-</div>
+
+<li> 
+    <h4><a [routerLink]="cancion.id.toString()">{{cancion.nombre}}</a></h4>
+</li>

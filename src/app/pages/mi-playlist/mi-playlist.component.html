@@ -4,7 +4,7 @@
 
 <ul class="listadoCanciones">
     <h3>Mis canciones</h3>
-    @for (c of canciones; track c.id) {
+    @for (c of cancionService.getCanciones(); track c.id) {
        <app-cancion [cancion]="c"></app-cancion>
     }
 </ul>
