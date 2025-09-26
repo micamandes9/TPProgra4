@@ -1,11 +1,10 @@
 import { Component } from '@angular/core';
-import { HeaderComponent } from "../../components/header/header.component";
 import User from '../../models/User';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-home',
-  imports: [HeaderComponent, ReactiveFormsModule],
+  imports: [ReactiveFormsModule],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })

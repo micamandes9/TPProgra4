@@ -1,9 +1,8 @@
 import { Component } from '@angular/core';
-import { HeaderComponent } from "../../components/header/header.component";
 
 @Component({
   selector: 'app-mi-perfil',
-  imports: [HeaderComponent],
+  imports: [],
   templateUrl: './mi-perfil.component.html',
   styleUrl: './mi-perfil.component.css'
 })

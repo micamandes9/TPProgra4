@@ -1,12 +1,12 @@
-import { Component, input } from '@angular/core';
-import { HeaderComponent } from "../../components/header/header.component";
+import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import Cancion from '../../models/Cancion';
 import { CancionComponent } from "../../components/cancion/cancion.component";
+import { FormAgregarComponent } from "../../components/form-agregar/form-agregar.component";
 
 @Component({
   selector: 'app-mi-playlist',
-  imports: [HeaderComponent, ReactiveFormsModule, CancionComponent],
+  imports: [ReactiveFormsModule, CancionComponent, FormAgregarComponent],
   templateUrl: './mi-playlist.component.html',
   styleUrl: './mi-playlist.component.css'
 })
@@ -34,10 +34,8 @@ export class MiPlaylistComponent {
     this.canciones = []
   }
 
-  agregarCancion(){
-      let lastId : number
-      lastId = this.canciones.length + 1
-      this.canciones.push(new Cancion(lastId,this.inputNombre.value,
-                                      this.inputAutor.value,this.inputDuracion.value, this.inputAlbum.value))
+  recibirCancion(c : Cancion){
+    c.id = this.canciones.length + 1
+    this.canciones.push(c)
   }
 }

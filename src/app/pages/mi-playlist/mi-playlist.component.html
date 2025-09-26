@@ -1,50 +1,6 @@
-<app-header ></app-header>
 <h2>Mi Playlist</h2>
 
-<form [formGroup]="formCanciones" (submit)="agregarCancion()">
-
-    <fieldset>
-        <label for="nombreCancion">Nombre: </label>
-        <input type="text" id="nombreCancion" formControlName="nombreF">
-        @if(inputNombre.hasError("required") && inputNombre.touched){
-            <p>El nombre de la cancion es obligatorio </p>
-        }@else if (inputNombre.hasError("maxLength") || inputNombre.hasError("minLength") && inputNombre.touched) {
-            <p>La cantidad de caracteres no es valida. Debe tener entre 1 y 50 caracteres</p>
-        }
-    </fieldset>
-
-    <fieldset>
-        <label for="autorCancion">Autor: </label>
-        <input type="text" id="autorCancion" formControlName="autorF">
-        @if(inputAutor.hasError("required") && inputAutor.touched){
-            <p>El nombre del autor es obligatorio </p>
-        }@else if (inputAutor.hasError("maxLength") || inputAutor.hasError("minLength") && inputAutor.touched) {
-            <p>La cantidad de caracteres no es valida. Debe tener entre 1 y 50 caracteres</p>
-        }
-    </fieldset>
-
-    <fieldset>
-        <label for="duracionCancion">Duracion: </label>
-        <input type="number" id="duracionCancion" formControlName="duracionF"> 
-        @if(inputDuracion.hasError("required") && inputDuracion.touched){
-            <p>La duracion de la cancion es obligatorio </p>
-        }@else if (inputDuracion.hasError("max") || inputDuracion.hasError("min") && inputDuracion.touched) {
-            <p>La duracion de la cancion no es valida. Debe tener entre 1 y 10 minutos</p>
-        }
-    </fieldset>
-
-    <fieldset>
-        <label for="albumCancion">Album: </label>
-        <input type="text" id="albumCancion" formControlName="albumF">
-        @if(inputAlbum.hasError("required") && inputAlbum.touched){
-            <p>El nombre del album es obligatorio </p>
-        }@else if (inputAlbum.hasError("maxLength") || inputAlbum.hasError("minLength") && inputAlbum.touched) {
-            <p>La cantidad de caracteres no es valida. Debe tener entre 1 y 50 caracteres</p>
-        }
-    </fieldset>
-
-    <button>Agregar</button>
-</form>
+<app-form-agregar (cancion)="recibirCancion($event)"></app-form-agregar>
 
 <ul class="listadoCanciones">
     <h3>Mis canciones</h3>
